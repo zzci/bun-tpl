@@ -1,35 +1,9 @@
 // Form helpers for the cron admin page — pure functions split out of
 // `cron.lazy.tsx` so the route file stays focused on layout and state.
 
-import type { LucideIcon } from "lucide-react";
 import type { ActionCatalogEntry, FormState } from "./-cron-types";
-import {
-  Eraser,
-  Globe,
-  Settings2,
-  Terminal,
-  Trash2,
-} from "lucide-react";
 import { formatDateTime } from "@/shared/lib/format";
 import { NAME_REGEX } from "./-cron-types";
-
-// Small lookup so the action catalog's free-form `icon` string (e.g.
-// `"Globe"`) resolves to an actual component without pulling all of
-// lucide-react into the bundle. Add a new entry when a new action ships
-// an icon outside this set; unknown values fall back to `Settings2`.
-const ACTION_ICON_MAP: Readonly<Record<string, LucideIcon>> = {
-  Eraser,
-  Globe,
-  Terminal,
-  Trash2,
-  Settings2,
-};
-
-export function resolveActionIcon(name: string | null | undefined): LucideIcon {
-  if (name && name in ACTION_ICON_MAP)
-    return ACTION_ICON_MAP[name]!;
-  return Settings2;
-}
 
 function safeJsonParse(text: string): { ok: true; value: unknown } | { ok: false; error: string } {
   try {
