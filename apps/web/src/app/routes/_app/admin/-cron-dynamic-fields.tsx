@@ -7,7 +7,7 @@
 
 import type { ReactNode } from "react";
 import type { ActionCatalogEntry, ActionInput } from "./-cron-types";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Eraser, Globe, Settings2, Terminal, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/shared/components/ui/badge";
 import { Input } from "@/shared/components/ui/input";
@@ -21,7 +21,23 @@ import {
 } from "@/shared/components/ui/select";
 import { Switch } from "@/shared/components/ui/switch";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { resolveActionIcon } from "./-cron-form";
+
+// Render a fixed set of icons from the action catalog. Unknown names
+// use the generic settings icon.
+function ActionIcon({ name }: { readonly name: ActionCatalogEntry["icon"] }) {
+  switch (name) {
+    case "Eraser":
+      return <Eraser className="size-5" />;
+    case "Globe":
+      return <Globe className="size-5" />;
+    case "Terminal":
+      return <Terminal className="size-5" />;
+    case "Trash2":
+      return <Trash2 className="size-5" />;
+    default:
+      return <Settings2 className="size-5" />;
+  }
+}
 
 // ─── Meta info card ───
 //
@@ -33,17 +49,11 @@ import { resolveActionIcon } from "./-cron-form";
 
 export function ActionMetaCard({ action }: { readonly action: ActionCatalogEntry }) {
   const { t } = useTranslation("cron");
-  // Wrap the looked-up component in a stable holder object so the
-  // linter's "components declared during render" guard doesn't trip on
-  // `<Icon />`; pattern matches `PortalPage`'s `<tile.icon />`.
-  const icon = {
-    Component: resolveActionIcon(action.icon),
-  };
   return (
     <div className="rounded-md border bg-muted/30 p-3">
       <div className="flex items-start gap-3">
         <div className="rounded-md border bg-background p-2 shrink-0">
-          <icon.Component className="size-5" />
+          <ActionIcon name={action.icon} />
         </div>
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
